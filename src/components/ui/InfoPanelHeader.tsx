@@ -12,18 +12,39 @@ export const InfoPanelHeader = ({ shard }: Props) => {
 
   return (
     <div className={styles.header}>
-      <h2
-        className={styles.name}
-        style={{
-          color: shard.color.primary,
-          textShadow: `0 0 12px ${shard.color.primary}`,
-        }}
-      >
-        {shard.name}
-      </h2>
-      <div className={styles.badge} style={{ borderColor: statusColor, color: statusColor }}>
-        {statusLabel}
+      <p className={styles.eyebrow}>
+        <span>Shard №{getShardNumber(shard.id)}</span>
+        <span className={styles.eyebrowLine} />
+      </p>
+      <h2 className={styles.name}>{shard.name}</h2>
+      <p className={styles.nameRomanized}>Of {shard.world}</p>
+      <div className={styles.badgeRow}>
+        <span className={styles.statusDot} style={{ background: statusColor }} />
+        <span className={styles.statusLabel} style={{ color: statusColor }}>
+          {statusLabel}
+        </span>
       </div>
     </div>
   );
 };
+
+const SHARD_INDEX: Record<string, string> = {
+  ambition: "I",
+  autonomy: "II",
+  cultivation: "III",
+  devotion: "IV",
+  dominion: "V",
+  endowment: "VI",
+  honor: "VII",
+  humility: "VIII",
+  invention: "IX",
+  mercy: "X",
+  odium: "XI",
+  preservation: "XII",
+  ruin: "XIII",
+  valor: "XIV",
+  virtuosity: "XV",
+  whimsy: "XVI",
+};
+
+const getShardNumber = (id: string): string => SHARD_INDEX[id] ?? "—";

@@ -8,40 +8,48 @@ export const InfoPanel = () => {
   const selectedShard = useShardStore((s) => s.selectedShard);
   const selectShard = useShardStore((s) => s.selectShard);
 
-  const panelStyle = {
-    borderColor: selectedShard?.color.primary ?? "#333",
-    boxShadow: selectedShard
-      ? `0 0 24px ${selectedShard.color.primary}33`
-      : "0 4px 20px rgba(0,0,0,0.5)",
+  if (selectedShard === null) {
+    return (
+      <div className={`${styles.panel} ${styles.panelEmpty}`}>
+        <p className={styles.hint}>No shard chosen.</p>
+        <p className={styles.hintHint}>Select a crystal · consult the Index</p>
+      </div>
+    );
+  }
+
+  const accentStyle = {
+    boxShadow: `
+      0 0 0 1px ${selectedShard.color.primary}22,
+      0 20px 56px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px ${selectedShard.color.primary}18
+    `,
   };
 
   return (
-    <div className={styles.panel} style={panelStyle}>
-      {selectedShard === null ? (
-        <p className={styles.hint}>Click a shard to learn more</p>
-      ) : (
-        <>
-          <button
-            type="button"
-            className={styles.closeButton}
-            onClick={() => selectShard(null)}
-            onKeyDown={(e) => e.key === "Enter" && selectShard(null)}
-            aria-label="Close"
-          >
-            ×
-          </button>
-          <InfoPanelHeader shard={selectedShard} />
-          <InfoPanelField label="Vessel" value={selectedShard.vessel} />
-          <InfoPanelField label="World" value={selectedShard.world} />
-          <InfoPanelField
-            label="Status"
-            value={STATUS_DESCRIPTIONS[selectedShard.status] ?? "Unknown"}
-          />
-          <InfoPanelField label="Intent" value={selectedShard.intent} />
-          <hr className={styles.divider} />
-          <p className={styles.lore}>{selectedShard.lore}</p>
-        </>
-      )}
+    <div className={styles.panel} style={accentStyle}>
+      <button
+        type="button"
+        className={styles.closeButton}
+        onClick={() => selectShard(null)}
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <InfoPanelHeader shard={selectedShard} />
+
+      <div className={styles.fields}>
+        <InfoPanelField label="Vessel" value={selectedShard.vessel} />
+        <InfoPanelField label="World" value={selectedShard.world} />
+        <InfoPanelField
+          label="Status"
+          value={STATUS_DESCRIPTIONS[selectedShard.status] ?? "Unknown"}
+        />
+        <InfoPanelField label="Intent" value={selectedShard.intent} />
+      </div>
+
+      <p className={styles.loreIntro}>Codex Entry</p>
+      <p className={styles.lore}>{selectedShard.lore}</p>
     </div>
   );
 };

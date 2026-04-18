@@ -17,7 +17,14 @@ const STATUS_SYMBOLS: Record<ShardStatus, string> = {
 export const ShardLabel = ({ shard, position }: Props) => {
   const symbol = STATUS_SYMBOLS[shard.status] ?? "◇";
   return (
-    <Html position={position} center distanceFactor={12} occlude>
+    <Html
+      position={position}
+      center
+      distanceFactor={12}
+      occlude
+      style={{ pointerEvents: "none" }}
+      zIndexRange={[0, 0]}
+    >
       <div
         className={styles.label}
         style={{

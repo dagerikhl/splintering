@@ -1,20 +1,65 @@
 .header {
-  margin-bottom: 12px;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 8px 0;
+}
+
+.eyebrowLine {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
 }
 
 .name {
-  margin: 0 0 6px 0;
-  font-size: 20px;
-  font-weight: normal;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  margin: 0;
 }
 
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
+.nameRomanized {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-style: normal;
+  font-weight: 500;
+  margin: 8px 0 0 0;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.statusLabel {
+  font-family: var(--font-mono);
   font-size: 11px;
-  border: 1px solid;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
 }

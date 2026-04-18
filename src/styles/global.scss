@@ -1,3 +1,32 @@
+:root {
+  // Typography
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Crimson Pro", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  // Vellum & ink palette
+  --vellum: #e8dfc8;
+  --vellum-translucent: rgba(232, 223, 200, 0.94);
+  --vellum-shadow: rgba(232, 223, 200, 0.04);
+
+  --ink: #151518;
+  --ink-dim: #3e362a;
+  --ink-faint: #706550;
+
+  --gilt: #8c6b1e;
+  --gilt-bright: #c49c3a;
+  --oxblood: #6b1818;
+
+  --void: #05050a;
+  --hairline: rgba(140, 107, 30, 0.45);
+
+  // z-index tiers
+  --z-scene-label: 0;
+  --z-title: 1;
+  --z-panel: 20;
+  --z-drawer: 30;
+}
+
 *,
 *::before,
 *::after {
@@ -6,7 +35,10 @@
 
 body {
   margin: 0;
-  background: #000;
+  background: var(--void);
   overflow: hidden;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
