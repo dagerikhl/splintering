@@ -1,6 +1,7 @@
 import { SceneCanvas } from "@/components/scene/SceneCanvas";
 import { InfoPanel } from "@/components/ui/InfoPanel";
 import { ShardIndex } from "@/components/ui/ShardIndex";
+import { TimelinePanel } from "@/components/ui/TimelinePanel";
 import styles from "./App.module.scss";
 
 export const App = () => (
@@ -13,5 +14,6 @@ export const App = () => (
     </header>
     <ShardIndex />
     <InfoPanel />
+    <TimelinePanel />
   </div>
 );

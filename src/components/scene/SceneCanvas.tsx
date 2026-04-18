@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import * as THREE from "three";
 import { Adonalsium } from "./Adonalsium";
 import { ShardRing } from "./ShardRing";
+import { SplinterTimeline } from "./SplinterTimeline";
 
 export const SceneCanvas = () => (
   <Canvas
@@ -21,6 +22,8 @@ export const SceneCanvas = () => (
       <Adonalsium />
       <ShardRing />
     </Suspense>
+
+    <SplinterTimeline />
 
     <OrbitControls
       enablePan={false}
