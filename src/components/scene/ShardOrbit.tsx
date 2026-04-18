@@ -1,7 +1,7 @@
 import type { Shard } from "@/types/shard";
 import type { SphericalPosition } from "@/utils/fibonacciSphere";
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import type { Group } from "three";
 import { ShardLabel } from "./ShardLabel";
 import { ShardMesh } from "./ShardMesh";
@@ -12,8 +12,11 @@ interface Props {
   index: number;
 }
 
+const LABEL_Y_OFFSET = 0.6;
+
 export const ShardOrbit = ({ shard, position, index }: Props) => {
   const orbitRef = useRef<Group>(null!);
+  // Spread shards across 7 speed tiers so neighbours don't rotate in lockstep.
   const orbitSpeed = 0.012 + (index % 7) * 0.004;
   const tiltAngle = (index / 16) * Math.PI * 0.8;
 
@@ -21,14 +24,20 @@ export const ShardOrbit = ({ shard, position, index }: Props) => {
     orbitRef.current.rotation.y += delta * orbitSpeed;
   });
 
-  const pos: [number, number, number] = [position.x, position.y, position.z];
-  const labelPos: [number, number, number] = [position.x, position.y + 0.6, position.z];
+  const meshPosition = useMemo<[number, number, number]>(
+    () => [position.x, position.y, position.z],
+    [position.x, position.y, position.z],
+  );
+  const labelPosition = useMemo<[number, number, number]>(
+    () => [position.x, position.y + LABEL_Y_OFFSET, position.z],
+    [position.x, position.y, position.z],
+  );
 
   return (
     <group rotation={[tiltAngle, 0, 0]}>
       <group ref={orbitRef}>
-        <ShardMesh shard={shard} position={pos} />
-        <ShardLabel shard={shard} position={labelPos} />
+        <ShardMesh shard={shard} position={meshPosition} />
+        <ShardLabel shard={shard} position={labelPosition} />
       </group>
     </group>
   );

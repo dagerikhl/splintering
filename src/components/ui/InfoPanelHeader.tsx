@@ -1,27 +1,14 @@
-import type { Shard, ShardStatus } from "@/types/shard";
+import type { Shard } from "@/types/shard";
 import styles from "./InfoPanelHeader.module.scss";
-
-const STATUS_LABELS: Record<ShardStatus, string> = {
-  intact: "Intact",
-  splintered: "Splintered",
-  combined: "Combined",
-  unknown: "Unknown",
-};
-
-const STATUS_COLORS: Record<ShardStatus, string> = {
-  intact: "#4ade80",
-  splintered: "#f87171",
-  combined: "#60a5fa",
-  unknown: "#a3a3a3",
-};
+import { STATUS_BADGE_COLORS, STATUS_BADGE_LABELS } from "./statusLabels";
 
 interface Props {
   shard: Shard;
 }
 
 export const InfoPanelHeader = ({ shard }: Props) => {
-  const statusColor = STATUS_COLORS[shard.status];
-  const statusLabel = STATUS_LABELS[shard.status];
+  const statusColor = STATUS_BADGE_COLORS[shard.status];
+  const statusLabel = STATUS_BADGE_LABELS[shard.status];
 
   return (
     <div className={styles.header}>

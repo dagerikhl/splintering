@@ -1,4 +1,4 @@
-import type { Shard } from "@/types/shard";
+import type { Shard, ShardStatus } from "@/types/shard";
 import { Html } from "@react-three/drei";
 import styles from "./ShardLabel.module.scss";
 
@@ -7,7 +7,7 @@ interface Props {
   position: [number, number, number];
 }
 
-const STATUS_SYMBOLS: Record<string, string> = {
+const STATUS_SYMBOLS: Record<ShardStatus, string> = {
   intact: "◆",
   splintered: "✦",
   combined: "⬡",

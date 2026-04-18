@@ -24,8 +24,9 @@ export const ShardMesh = ({ shard, position }: Props) => {
   const matProps = useMemo(() => crystalMaterialProps(shard.status), [shard.status]);
   const color = useMemo(() => new Color(shard.color.primary), [shard.color.primary]);
 
-  const r = 0.28;
-  const h = r * shard.crystal.elongation;
+  const crystalRadius = 0.28;
+  const topConeHeight = crystalRadius * shard.crystal.elongation;
+  const bottomConeHeight = topConeHeight * 0.6;
 
   useFrame((_, delta) => {
     const targetScale = isHovered || isSelected ? 1.6 : 1.0;
@@ -42,7 +43,8 @@ export const ShardMesh = ({ shard, position }: Props) => {
   const emissiveIntensity =
     isHovered || isSelected ? matProps.emissiveIntensity * 2.5 : matProps.emissiveIntensity;
 
-  const sharedMaterial = (
+  // Each cone gets its own MeshPhysicalMaterial instance — identical props, not a shared reference.
+  const crystalMaterial = (
     <meshPhysicalMaterial
       color={color}
       emissive={color}
@@ -68,12 +70,12 @@ export const ShardMesh = ({ shard, position }: Props) => {
       onPointerOut={onPointerOut}
     >
       <mesh ref={topRef}>
-        <coneGeometry args={[r, h, shard.crystal.radialSegments, 1]} />
-        {sharedMaterial}
+        <coneGeometry args={[crystalRadius, topConeHeight, shard.crystal.radialSegments, 1]} />
+        {crystalMaterial}
       </mesh>
       <mesh ref={bottomRef} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[r, h * 0.6, shard.crystal.radialSegments, 1]} />
-        {sharedMaterial}
+        <coneGeometry args={[crystalRadius, bottomConeHeight, shard.crystal.radialSegments, 1]} />
+        {crystalMaterial}
       </mesh>
     </group>
   );

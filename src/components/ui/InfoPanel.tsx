@@ -2,13 +2,7 @@ import { useShardStore } from "@/store/useShardStore";
 import styles from "./InfoPanel.module.scss";
 import { InfoPanelField } from "./InfoPanelField";
 import { InfoPanelHeader } from "./InfoPanelHeader";
-
-const STATUS_DESCRIPTIONS: Record<string, string> = {
-  intact: "Intact",
-  splintered: "Splintered",
-  combined: "Combined into Harmony",
-  unknown: "Unknown",
-};
+import { STATUS_DESCRIPTIONS } from "./statusLabels";
 
 export const InfoPanel = () => {
   const selectedShard = useShardStore((s) => s.selectedShard);
