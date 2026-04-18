@@ -1,0 +1,27 @@
+node_modules
+dist
+*.tsbuildinfo
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+
+# Vite
+node_modules/.vite
+
+# Local env
+.env.local
+.env.*.local
+
+# Editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude local overrides
+.claude.local.md
+.claude/settings.local.json
